@@ -120,7 +120,7 @@
     .nav { display: flex; align-items: center; gap: clamp(1.4rem, 3vw, 3rem); }
     .nav a {
       position: relative; font-size: .76rem; letter-spacing: .22em; text-transform: uppercase; color: #cfc9bc;
-      padding-block: .5rem; transition: color .3s;
+      padding-block: .5rem; transition: color .3s; white-space: nowrap;
     }
     .nav a::after {
       content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold);
@@ -162,6 +162,54 @@
       .nav.is-open { opacity: 1; visibility: visible; }
       .nav a { font-family: var(--serif); font-size: 2.2rem; letter-spacing: .06em; text-transform: none; }
       body.menu-open .brand { opacity: 1 !important; pointer-events: auto !important; }
+    }
+
+    /* ============ Навигация: телефон, подменю, быстрые разделы ============ */
+    [id^="sec-"] { scroll-margin-top: calc(72px + 4.5rem); }
+    .call {
+      display: inline-flex; align-items: center; gap: .6rem; white-space: nowrap;
+      font-size: .8rem; letter-spacing: .06em; color: var(--gold-light);
+      border: 1px solid var(--line); padding: .55rem 1rem; transition: background .3s, color .3s, border-color .3s;
+    }
+    .call:hover { background: var(--gold); border-color: var(--gold); color: #0b0b0b; }
+    .call svg { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.4; }
+
+    .subnav {
+      position: sticky; top: 72px; z-index: 40;
+      background: rgba(11, 11, 11, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .subnav__inner { display: flex; gap: .6rem; overflow-x: auto; padding-block: .8rem; scrollbar-width: none; }
+    .subnav__inner::-webkit-scrollbar { display: none; }
+    .subnav a {
+      white-space: nowrap; padding: .5rem 1.15rem; border: 1px solid var(--line-soft);
+      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: #cfc9bc;
+      transition: border-color .3s, color .3s, background .3s;
+    }
+    .subnav a:hover, .subnav a[aria-current="true"] { border-color: var(--gold); color: var(--gold-light); }
+    .subnav a[aria-current="true"] { background: rgba(201, 164, 92, .08); }
+
+    .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); }
+    .quick__item {
+      position: relative; display: flex; flex-direction: column; gap: .7rem;
+      background: var(--bg); padding: 2rem 1.8rem 2.2rem; transition: background .35s var(--ease);
+    }
+    .quick__item:hover, .quick__item:focus-visible { background: var(--bg-3); }
+    .quick__item .num { font-family: var(--serif); color: var(--gold); font-size: 1rem; letter-spacing: .2em; }
+    .quick__item h3 { font-size: 1.7rem; }
+    .quick__item p { color: var(--muted); font-size: .95rem; line-height: 1.55; }
+    .quick__go { margin-top: auto; padding-top: 1rem; color: var(--gold); transition: transform .35s var(--ease); }
+    .quick__item:hover .quick__go { transform: translateX(.5rem); }
+    @media (max-width: 960px) { .quick { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .quick { grid-template-columns: 1fr; } .quick__item { padding: 1.5rem 1.4rem; } }
+
+    @media (max-width: 1180px) {
+      .search-btn span, .search-btn kbd { display: none; }
+      .call span { display: none; }
+      .call { padding: .6rem; }
+      .nav { gap: 1.3rem; }
+      .nav a { letter-spacing: .1em; font-size: .72rem; }
+      .header__inner { gap: 1rem; }
     }
 
     /* ============ Hero ============ */
@@ -380,12 +428,17 @@
 
       <nav class="nav" id="nav" aria-label="Основное меню">
         <a href="#/" data-link="/">Главная</a>
-        <a href="#/about" data-link="/about">О студии</a>
         <a href="#/portfolio" data-link="/portfolio">Портфолио</a>
+        <a href="#/about" data-link="/about">О студии</a>
+        <a href="#/about/process" data-link="/about/process">Как мы работаем</a>
         <a href="#/contacts" data-link="/contacts">Контакты</a>
       </nav>
 
       <div class="tools">
+        <a class="call" href="tel:+79083699998" aria-label="Позвонить: +7 908 369-99-98">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          <span>+7 (908) 369-99-98</span>
+        </a>
         <button class="search-btn" id="searchOpen" aria-label="Открыть поиск" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
           <span>Поиск</span><kbd>/</kbd>
@@ -412,8 +465,11 @@
         <div>
           <h4>Разделы</h4>
           <ul>
-            <li><a href="#/about">О студии</a></li>
+            <li><a href="#/">Главная</a></li>
             <li><a href="#/portfolio">Портфолио</a></li>
+            <li><a href="#/about">О студии</a></li>
+            <li><a href="#/about/process">Как мы работаем</a></li>
+            <li><a href="#/about/team">Команда</a></li>
             <li><a href="#/contacts">Контакты</a></li>
           </ul>
         </div>
@@ -532,7 +588,16 @@
       { title: 'Главная', url: '#/', note: 'Студия дизайна интерьера RAY', words: 'главная студия rау ray интерьер дизайн' },
       { title: 'О студии', url: '#/about', note: 'Философия, этапы работы и команда', words: 'о студии команда философия принципы этапы процесс дизайнеры' },
       { title: 'Портфолио', url: '#/portfolio', note: 'Все реализованные проекты', words: 'портфолио проекты работы галерея' },
+      { title: 'Как мы работаем', url: '#/about/process', note: 'Этапы: от первой встречи до сдачи проекта', words: 'как мы работаем этапы процесс замер проект комплектация авторский надзор' },
+      { title: 'Команда', url: '#/about/team', note: 'Владелец студии, замерщик и дизайнер', words: 'команда владелец дизайнер замерщик гончарова татьяна' },
       { title: 'Контакты', url: '#/contacts', note: 'Адрес, телефон и форма заявки', words: 'контакты адрес телефон почта связаться заявка консультация' }
+    ];
+
+    const QUICK = [
+      ['Портфолио', 'Реализованные квартиры, дома, отели и офисы', '#/portfolio'],
+      ['О студии', 'История, принципы и подход к работе', '#/about'],
+      ['Как мы работаем', 'Этапы: от первой встречи до сдачи проекта', '#/about/process'],
+      ['Контакты', 'Телефон, почта, адрес и форма заявки', '#/contacts']
     ];
 
     const PRINCIPLES = [
@@ -614,6 +679,17 @@
         <div class="hero__scroll" aria-hidden="true">Прокрутите</div>
       </section>
 
+      <section class="section" style="padding-bottom:0" aria-label="Разделы сайта">
+        <div class="container">
+          <div class="quick">
+            ${QUICK.map(([t, d, u], i) => `
+              <a class="quick__item reveal" style="--d:${i * .08}s" href="${u}">
+                <span class="num">0${i + 1}</span><h3>${t}</h3><p>${d}</p><span class="quick__go" aria-hidden="true">→</span>
+              </a>`).join('')}
+          </div>
+        </div>
+      </section>
+
       <section class="section">
         <div class="container split">
           <div class="stack">
@@ -671,7 +747,16 @@
         </div>
       </section>
 
-      <section class="section">
+      <nav class="subnav" aria-label="Разделы страницы">
+        <div class="container subnav__inner">
+          <a href="#/about/history" data-s="history">История</a>
+          <a href="#/about/principles" data-s="principles">Принципы</a>
+          <a href="#/about/process" data-s="process">Как мы работаем</a>
+          <a href="#/about/team" data-s="team">Команда</a>
+        </div>
+      </nav>
+
+      <section class="section" id="sec-history">
         <div class="container split">
           <div class="reveal">${artRaw(2)}</div>
           <div class="stack">
@@ -684,7 +769,7 @@
         </div>
       </section>
 
-      <section class="section section--alt">
+      <section class="section section--alt" id="sec-principles">
         <div class="container">
           <div class="section-head"><div><span class="eyebrow">Принципы</span><h2 class="h-lg">Во что мы верим</h2></div></div>
           <div class="cols-4">
@@ -696,7 +781,7 @@
         </div>
       </section>
 
-      <section class="section">
+      <section class="section" id="sec-process">
         <div class="container">
           <div class="section-head"><div><span class="eyebrow">Процесс</span><h2 class="h-lg">Как мы работаем</h2></div></div>
           <div class="steps">
@@ -705,7 +790,7 @@
         </div>
       </section>
 
-      <section class="section section--alt">
+      <section class="section section--alt" id="sec-team">
         <div class="container">
           <div class="section-head"><div><span class="eyebrow">Команда</span><h2 class="h-lg">Люди студии</h2></div></div>
           <div class="team">
@@ -904,6 +989,17 @@
       els.forEach(el => io.observe(el));
     }
 
+    const setNav = (route, section) => {
+      const k = route === '/about' && section === 'process' ? '/about/process' : route;
+      $$('.nav a').forEach(l => l.dataset.link === k
+        ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'));
+    };
+    const goSection = s => {
+      const el = s && $('#sec-' + s);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
     function render() {
       const raw = location.hash.replace(/^#/, '') || '/';
       const [, a, b] = raw.split('/');
@@ -918,18 +1014,25 @@
       }
       else if (a === 'portfolio') { key = 'portfolio'; route = '/portfolio'; title = 'Портфолио — RAY'; }
 
+      const section = key === 'about' ? b : undefined;
+      document.title = title;
+      if (key === 'about' && app.dataset.page === 'about') {
+        setNav(route, section); closeMenu(); goSection(section); return;
+      }
+
       html = html || pages[key]();
       app.innerHTML = html;
+      app.dataset.page = key;
       app.style.animation = 'none'; void app.offsetWidth; app.style.animation = '';
       document.title = title;
       document.body.dataset.route = key === 'home' ? '/' : route;
 
-      $$('.nav a').forEach(l => l.dataset.link === route
-        ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'));
+      setNav(route, section);
 
       behaviors[key]?.();
       closeMenu();
       window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+      if (section && $('#sec-' + section)) requestAnimationFrame(() => $('#sec-' + section).scrollIntoView({ block: 'start' }));
       observe();
       updateHeader();
     }
@@ -938,7 +1041,14 @@
        Шапка, меню
        ============================================================ */
     const header = $('#header'), burger = $('#burger'), nav = $('#nav');
-    const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
+    const spy = () => {
+      const links = $$('.subnav a');
+      if (!links.length) return;
+      let cur = '';
+      links.forEach(l => { const el = $('#sec-' + l.dataset.s); if (el && el.getBoundingClientRect().top < 180) cur = l.dataset.s; });
+      links.forEach(l => l.dataset.s === cur ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+    };
+    const updateHeader = () => { header.classList.toggle('is-scrolled', window.scrollY > 40); spy(); };
     window.addEventListener('scroll', updateHeader, { passive: true });
 
     function closeMenu() {
