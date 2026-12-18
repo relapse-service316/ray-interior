@@ -212,6 +212,48 @@
       .header__inner { gap: 1rem; }
     }
 
+    /* ============ Админ-панель ============ */
+    .hint { display: block; margin-top: .4rem; font-size: .8rem; color: var(--muted); }
+    .btn--sm { padding: .55rem 1.1rem; font-size: .68rem; letter-spacing: .18em; cursor: pointer; }
+    .btn--danger { border-color: rgba(228, 154, 154, .45); color: #e49a9a; }
+    .btn--danger:hover { background: #e49a9a; border-color: #e49a9a; color: #0b0b0b; }
+    .btn[disabled] { opacity: .5; pointer-events: none; }
+    .adm__login { max-width: 560px; display: grid; gap: 1.6rem; }
+    .adm__help { border: 1px solid var(--line-soft); padding: 1rem 1.2rem; font-size: .95rem; color: var(--muted); }
+    .adm__help summary { cursor: pointer; color: var(--gold-light); }
+    .adm__help ol { margin: 1rem 0 0; padding-left: 1.2rem; display: grid; gap: .5rem; }
+    .adm__help a { color: var(--gold-light); border-bottom: 1px solid var(--line); }
+    .adm__tabs { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: 2rem; }
+    .adm__tabs .spacer { flex: 1; }
+    .adm__panel { background: var(--bg-2); border: 1px solid var(--line-soft); padding: clamp(1.2rem, 3vw, 2.2rem); display: grid; gap: 1.6rem; }
+    .adm__panel > h3 { font-size: 1.5rem; }
+    .adm__line { display: grid; grid-template-columns: 1fr 2fr auto; gap: 1.2rem; align-items: end; }
+    .adm__item { display: grid; gap: 1.2rem; padding-bottom: 1.6rem; border-bottom: 1px solid var(--line-soft); }
+    .adm__item:last-of-type { border-bottom: 0; padding-bottom: 0; }
+    .acard { border: 1px solid var(--line-soft); background: var(--bg-2); margin-bottom: .8rem; }
+    .acard summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.2rem; cursor: pointer; font-family: var(--serif); font-size: 1.35rem; list-style: none; }
+    .acard summary::-webkit-details-marker { display: none; }
+    .acard[open] summary { color: var(--gold-light); }
+    .acard__meta { font-family: var(--sans); font-size: .78rem; letter-spacing: .1em; color: var(--muted); align-self: center; text-align: right; }
+    .acard__body { padding: 1.4rem 1.2rem 1.4rem; display: grid; gap: 1.5rem; border-top: 1px solid var(--line-soft); }
+    .acard__ctl { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .photo { display: flex; gap: .9rem; align-items: center; }
+    .photo__thumb { width: 84px; height: 84px; flex: none; background: var(--bg-3); border: 1px solid var(--line-soft); display: grid; place-items: center; overflow: hidden; font-size: .68rem; color: var(--muted); text-align: center; }
+    .photo__thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .photo__ctl { display: flex; flex-direction: column; gap: .5rem; align-items: flex-start; }
+    .photo__label { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+    .adm__pub { position: sticky; bottom: 0; z-index: 30; margin-top: 2rem; background: rgba(17, 17, 17, .96); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--line); padding: 1rem 1.4rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .adm__state { font-size: .92rem; color: var(--muted); }
+    .adm__state.is-dirty { color: var(--gold-light); }
+    .adm__msg { padding: 1rem 1.2rem; border: 1px solid var(--line-soft); margin-bottom: 1.4rem; font-size: .95rem; }
+    .adm__msg--ok { border-color: rgba(140, 200, 150, .5); color: #a9d9b0; }
+    .adm__msg--err { border-color: rgba(228, 154, 154, .5); color: #e49a9a; }
+    @media (max-width: 720px) {
+      .photos { grid-template-columns: 1fr; }
+      .adm__line { grid-template-columns: 1fr; }
+    }
+
     /* ============ Hero ============ */
     .hero {
       min-height: 100vh; min-height: 100svh;
@@ -435,9 +477,9 @@
       </nav>
 
       <div class="tools">
-        <a class="call" href="tel:+79083699998" aria-label="Позвонить: +7 908 369-99-98">
+        <a class="call" href="tel:+79083699998" data-tel aria-label="Позвонить в студию">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-          <span>+7 (908) 369-99-98</span>
+          <span data-text="phone">+7 (908) 369-99-98</span>
         </a>
         <button class="search-btn" id="searchOpen" aria-label="Открыть поиск" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
@@ -476,15 +518,15 @@
         <div>
           <h4>Связаться</h4>
           <ul>
-            <li><a href="tel:+79083699998">+7 (908) 369-99-98</a></li>
-            <li><a href="mailto:ray.design.studio@yandex.ru">ray.design.studio@yandex.ru</a></li>
+            <li><a href="tel:+79083699998" data-tel data-text="phone">+7 (908) 369-99-98</a></li>
+            <li><a href="mailto:ray.design.studio@yandex.ru" data-mail data-text="email">ray.design.studio@yandex.ru</a></li>
             <li><a href="#/contacts">Обсудить проект</a></li>
           </ul>
         </div>
       </div>
       <div class="footer__bottom">
         <span>© <span id="year"></span> RAY Interior Design Studio. Все права защищены.</span>
-        <span>Тольятти</span>
+        <span data-text="city">Тольятти</span>
       </div>
     </div>
   </footer>
@@ -502,7 +544,7 @@
   </div>
 
   <script>
-  (() => {
+  (async () => {
     'use strict';
 
     /* ============================================================
@@ -517,7 +559,7 @@
       hospitality: 'Отели и рестораны'
     };
 
-    const PROJECTS = [
+    let PROJECTS = [
       {
         slug: 'patriarshi', title: 'Резиденция на Патриарших', type: 'apartments',
         location: 'Тольятти', year: 2025, area: 240, img: '', gallery: [],
@@ -615,9 +657,56 @@
       ['Передача', 'Расставляем мебель, декор и свет. Передаём готовый интерьер «под ключ».']
     ];
 
-    const TEAM = [
-      ['ГТ', 'Гончарова Татьяна', 'Владелец компании, замерщик, дизайнер', 'Лично ведёт каждый проект: от замеров и концепции до воплощения интерьера.']
-    ];
+    const SITE = {
+      phone: '+7 (908) 369-99-98',
+      email: 'ray.design.studio@yandex.ru',
+      city: 'Тольятти',
+      address: '',
+      hours: 'Пн–Вс, 10:00–20:00',
+      hoursNote: 'Встречи по предварительной записи',
+      telegram: '',
+      vk: '',
+      stats: [
+        { value: '23', label: 'года опыта' },
+        { value: '5000+', label: 'реализованных проектов' },
+        { value: '1', label: 'город присутствия' },
+        { value: '18', label: 'профессиональных наград' }
+      ],
+      team: [
+        { name: 'Гончарова Татьяна', role: 'Владелец компании, замерщик, дизайнер', bio: 'Лично ведёт каждый проект: от замеров и концепции до воплощения интерьера.' }
+      ]
+    };
+
+    const normProject = p => ({
+      slug: '', title: '', type: 'apartments', location: SITE.city, year: new Date().getFullYear(), area: 0,
+      img: '', short: '', desc: '', ...p,
+      type: TYPES[p.type] ? p.type : 'apartments',
+      year: Number(p.year) || new Date().getFullYear(),
+      area: Number(p.area) || 0,
+      gallery: [0, 1].map(k => (p.gallery && p.gallery[k]) || ''),
+      tasks: Array.isArray(p.tasks) ? p.tasks : [],
+      tags: Array.isArray(p.tags) ? p.tags : []
+    });
+    PROJECTS = PROJECTS.map(normProject);
+
+    /* Данные из data.json (его публикует админ-панель #/admin) */
+    async function loadRemote() {
+      try {
+        const ctl = new AbortController();
+        const t = setTimeout(() => ctl.abort(), 4000);
+        const r = await fetch('data.json?v=' + Date.now(), { cache: 'no-store', signal: ctl.signal });
+        clearTimeout(t);
+        if (!r.ok) return;
+        const d = await r.json();
+        if (d && d.site && typeof d.site === 'object') Object.assign(SITE, d.site);
+        if (d && Array.isArray(d.projects) && d.projects.length) PROJECTS = d.projects.map(normProject);
+      } catch (e) { /* остаются данные по умолчанию */ }
+    }
+    await loadRemote();
+
+    const initials = n => String(n).trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
+    const telHref = ph => 'tel:+' + String(ph).replace(/\D/g, '').replace(/^8(?=\d{10}$)/, '7');
+    const safeUrl = u => (/^https?:\/\//i.test(String(u).trim()) ? String(u).trim() : '');
 
     /* ============================================================
        Утилиты
@@ -643,10 +732,11 @@
     ];
     const art = (p, i = 0, big = false) => {
       const n = (PROJECTS.indexOf(p) + i) % 4;
-      const media = p.img && i === 0
-        ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy">`
+      const src = i === 0 ? p.img : (p.gallery || [])[i - 1];
+      const media = src
+        ? `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy">`
         : `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">${MOTIFS[n]}</svg>`;
-      return `<div class="art" style="--grad:${GRADS[n]}" ${p.img ? '' : 'role="img" aria-label="Иллюстрация проекта ' + esc(p.title) + '"'}>${media}</div>`;
+      return `<div class="art" style="--grad:${GRADS[n]}" ${src ? '' : 'role="img" aria-label="Иллюстрация проекта ' + esc(p.title) + '"'}>${media}</div>`;
     };
     const artRaw = n => `<div class="art" style="--grad:${GRADS[n % 4]}" aria-hidden="true"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1">${MOTIFS[n % 4]}</svg></div>`;
 
@@ -668,7 +758,7 @@
     pages.home = () => `
       <section class="hero" aria-labelledby="heroLogo">
         <div class="hero__frame" aria-hidden="true"></div>
-        <span class="eyebrow hero__eyebrow reveal">Тольятти</span>
+        <span class="eyebrow hero__eyebrow reveal">${esc(SITE.city)}</span>
         <h1 class="hero__logo reveal" id="heroLogo" style="--d:.1s" aria-label="RAY">RAY</h1>
         <p class="hero__desc reveal" style="--d:.2s">Interior Design Studio</p>
         <p class="hero__tag reveal" style="--d:.3s">Интерьеры, в которых хочется остаться. Авторский дизайн квартир, домов, отелей и ресторанов.</p>
@@ -719,10 +809,7 @@
       <section class="section">
         <div class="container">
           <div class="stats reveal">
-            <div class="stat"><b>23</b><span>года опыта</span></div>
-            <div class="stat"><b>5000+</b><span>реализованных проектов</span></div>
-            <div class="stat"><b>1</b><span>город присутствия</span></div>
-            <div class="stat"><b>18</b><span>профессиональных наград</span></div>
+            ${SITE.stats.map(st => `<div class="stat"><b>${esc(st.value)}</b><span>${esc(st.label)}</span></div>`).join('')}
           </div>
         </div>
       </section>
@@ -794,10 +881,10 @@
         <div class="container">
           <div class="section-head"><div><span class="eyebrow">Команда</span><h2 class="h-lg">Люди студии</h2></div></div>
           <div class="team">
-            ${TEAM.map(([ini, name, role, bio], i) => `
+            ${SITE.team.map((m, i) => `
               <article class="person reveal" style="--d:${i * .1}s">
-                <div class="ava" aria-hidden="true">${ini}</div>
-                <h3>${name}</h3><div class="role">${role}</div><p>${bio}</p>
+                <div class="ava" aria-hidden="true">${esc(initials(m.name))}</div>
+                <h3>${esc(m.name)}</h3><div class="role">${esc(m.role)}</div><p>${esc(m.bio)}</p>
               </article>`).join('')}
           </div>
         </div>
@@ -881,6 +968,18 @@
       </section>`;
     };
 
+    pages.admin = () => `
+      <section class="page-head">
+        <div class="container">
+          <span class="eyebrow">Управление</span>
+          <h1 class="h-xl">Админ-панель</h1>
+          <p class="lead">Меняйте контакты, цифры, команду и проекты. Нажмите «Опубликовать», и правки появятся на сайте.</p>
+        </div>
+      </section>
+      <section class="section" style="padding-top:2.5rem">
+        <div class="container" id="adminRoot"></div>
+      </section>`;
+
     pages.contacts = () => `
       <section class="page-head">
         <div class="container">
@@ -893,11 +992,12 @@
       <section class="section">
         <div class="container contacts">
           <dl class="info-list reveal">
-            <div><dt>Студия</dt><dd>Тольятти</dd></div>
-            <div><dt>Телефон</dt><dd><a href="tel:+79083699998">+7 (908) 369-99-98</a></dd></div>
-            <div><dt>Почта</dt><dd><a href="mailto:ray.design.studio@yandex.ru">ray.design.studio@yandex.ru</a></dd></div>
-            <div><dt>Часы работы</dt><dd>Пн–Вс, 10:00–20:00<br><span class="muted" style="font-size:1.05rem;font-family:var(--sans)">Встречи по предварительной записи</span></dd></div>
-            <div><dt>Мы в сети</dt><dd><a href="#/contacts">Telegram</a> · <a href="#/contacts">Behance</a></dd></div>
+            <div><dt>Студия</dt><dd>${esc(SITE.city)}${SITE.address ? ', ' + esc(SITE.address) : ''}</dd></div>
+            <div><dt>Телефон</dt><dd><a href="${telHref(SITE.phone)}">${esc(SITE.phone)}</a></dd></div>
+            <div><dt>Почта</dt><dd><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></dd></div>
+            <div><dt>Часы работы</dt><dd>${esc(SITE.hours)}${SITE.hoursNote ? `<br><span class="muted" style="font-size:1.05rem;font-family:var(--sans)">${esc(SITE.hoursNote)}</span>` : ''}</dd></div>
+            ${[['Telegram', SITE.telegram], ['ВКонтакте', SITE.vk]].filter(l => safeUrl(l[1])).length
+              ? `<div><dt>Мы в сети</dt><dd>${[['Telegram', SITE.telegram], ['ВКонтакте', SITE.vk]].filter(l => safeUrl(l[1])).map(([n, u]) => `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</dd></div>` : ''}
           </dl>
 
           <div class="reveal" style="--d:.1s">
@@ -925,9 +1025,288 @@
       </section>`;
 
     /* ============================================================
+       Админ-панель (#/admin): правки сохраняются коммитом в GitHub
+       ============================================================ */
+    const A = { ok: false, token: '', repo: 'relapse-service316/ray-interior', branch: 'main', tab: 'site', draft: null, pending: {}, dirty: false, msg: null, busy: false, open: -1, remember: false, tried: false };
+    try { Object.assign(A, JSON.parse(localStorage.getItem('ray_admin') || '{}'), { remember: !!localStorage.getItem('ray_admin') }); } catch (e) {}
+    window.addEventListener('beforeunload', e => { if (A.dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+    const clone = o => JSON.parse(JSON.stringify(o));
+    const getPath = (o, path) => path.split('.').reduce((x, k) => (x == null ? x : x[k]), o);
+    const setPath = (o, path, v) => { const k = path.split('.'); const last = k.pop(); k.reduce((x, key) => x[key], o)[last] = v; };
+    const TR = { а:'a', б:'b', в:'v', г:'g', д:'d', е:'e', ё:'e', ж:'zh', з:'z', и:'i', й:'y', к:'k', л:'l', м:'m', н:'n', о:'o', п:'p', р:'r', с:'s', т:'t', у:'u', ф:'f', х:'kh', ц:'ts', ч:'ch', ш:'sh', щ:'sch', ъ:'', ы:'y', ь:'', э:'e', ю:'yu', я:'ya' };
+    const slugify = t => String(t).toLowerCase().split('').map(c => (c in TR ? TR[c] : c)).join('').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'project';
+    const toB64 = str => { let bin = ''; new TextEncoder().encode(str).forEach(x => { bin += String.fromCharCode(x); }); return btoa(bin); };
+
+    async function ghFetch(method, path, body, soft404) {
+      let r;
+      try {
+        r = await fetch(`https://api.github.com/repos/${A.repo}${path}`, {
+          method, cache: 'no-store',
+          headers: { Authorization: 'Bearer ' + A.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+          body: body ? JSON.stringify(body) : undefined
+        });
+      } catch (e) { throw new Error('Нет связи с GitHub. Проверьте интернет и попробуйте ещё раз.'); }
+      if (r.status === 404 && soft404) return null;
+      if (r.status === 401) throw new Error('Токен не подошёл. Проверьте, что вставили его целиком и он не истёк.');
+      if (r.status === 403 || r.status === 404) throw new Error('Нет доступа к репозиторию. Токену нужно право «Contents: Read and write» для этого репозитория.');
+      if (r.status === 409) throw new Error('Файл на GitHub успел измениться. Нажмите «Опубликовать» ещё раз.');
+      if (!r.ok) { let m = ''; try { m = (await r.json()).message; } catch (e) {} throw new Error('GitHub ответил ошибкой ' + r.status + (m ? ': ' + m : '')); }
+      return r.json();
+    }
+    const getSha = async path => { const r = await ghFetch('GET', `/contents/${encodeURI(path)}?ref=${encodeURIComponent(A.branch)}`, null, true); return r && r.sha; };
+    const putFile = async (path, b64, message, sha) => ghFetch('PUT', `/contents/${encodeURI(path)}`, { message, content: b64, branch: A.branch, ...(sha ? { sha } : {}) });
+
+    const fileToJpeg = (file, max = 1600) => new Promise((res, rej) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .85));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Не удалось прочитать картинку. Выберите JPG или PNG.')); };
+      img.src = url;
+    });
+
+    function mountAdmin() {
+      const root = $('#adminRoot');
+      const imgSrc = pth => A.pending[pth] || pth;
+      const initDraft = () => { A.draft = { site: clone(SITE), projects: clone(PROJECTS) }; A.dirty = false; };
+
+      const fld = (label, path, o = {}) => {
+        const v = getPath(A.draft, path);
+        const val = o.type === 'lines' ? (v || []).join('\n') : o.type === 'csv' ? (v || []).join(', ') : (v == null ? '' : v);
+        const ctl = o.area
+          ? `<textarea rows="${o.rows || 4}" data-bind="${path}" data-type="${o.type || ''}">${esc(val)}</textarea>`
+          : `<input type="${o.num ? 'number' : 'text'}" ${o.num ? 'inputmode="numeric"' : ''} value="${esc(val)}" data-bind="${path}" data-type="${o.num ? 'num' : ''}" ${o.ph ? `placeholder="${esc(o.ph)}"` : ''}>`;
+        return `<div class="field"><label>${label}</label>${ctl}${o.hint ? `<span class="hint">${o.hint}</span>` : ''}</div>`;
+      };
+      const photo = (label, path) => {
+        const v = getPath(A.draft, path);
+        return `<div class="photo">
+          <div class="photo__thumb">${v ? `<img src="${esc(imgSrc(v))}" alt="">` : 'нет фото'}</div>
+          <div class="photo__ctl"><span class="photo__label">${label}</span>
+            <label class="btn btn--sm">${v ? 'Заменить' : 'Загрузить'}<input type="file" accept="image/*" data-img="${path}" hidden></label>
+            ${v ? `<button type="button" class="btn btn--sm btn--danger" data-act="rmimg" data-path="${path}">Убрать</button>` : ''}
+          </div></div>`;
+      };
+
+      const tabSite = () => `<div class="adm__panel">
+        <h3>Контакты и режим работы</h3>
+        <div class="row">${fld('Телефон', 'site.phone', { ph: '+7 (900) 000-00-00' })}${fld('Почта', 'site.email')}</div>
+        <div class="row">${fld('Город', 'site.city')}${fld('Адрес (необязательно)', 'site.address', { ph: 'улица, дом, офис', hint: 'Показывается на странице «Контакты» после города' })}</div>
+        <div class="row">${fld('Часы работы', 'site.hours')}${fld('Пояснение к часам', 'site.hoursNote', { hint: 'Можно оставить пустым' })}</div>
+        <div class="row">${fld('Telegram (ссылка)', 'site.telegram', { ph: 'https://t.me/...' })}${fld('ВКонтакте (ссылка)', 'site.vk', { ph: 'https://vk.com/...' })}</div>
+      </div>`;
+
+      const tabStats = () => `<div class="adm__panel">
+        <h3>Цифры на главной</h3>
+        ${A.draft.site.stats.map((st, i) => `<div class="adm__line">
+          ${fld('Число', `site.stats.${i}.value`, { ph: '23' })}${fld('Подпись', `site.stats.${i}.label`, { ph: 'года опыта' })}
+          <button type="button" class="btn btn--sm btn--danger" data-act="del-stat" data-i="${i}">Удалить</button></div>`).join('')}
+        <div><button type="button" class="btn btn--sm" data-act="add-stat">+ Добавить цифру</button></div>
+      </div>`;
+
+      const tabTeam = () => `<div class="adm__panel">
+        <h3>Команда</h3>
+        ${A.draft.site.team.map((m, i) => `<div class="adm__item">
+          <div class="row">${fld('Имя и фамилия', `site.team.${i}.name`)}${fld('Должность', `site.team.${i}.role`)}</div>
+          ${fld('О человеке', `site.team.${i}.bio`, { area: true, rows: 3 })}
+          <div><button type="button" class="btn btn--sm btn--danger" data-act="del-member" data-i="${i}">Удалить человека</button></div>
+        </div>`).join('')}
+        <div><button type="button" class="btn btn--sm" data-act="add-member">+ Добавить человека</button></div>
+      </div>`;
+
+      const tabProjects = () => `
+        ${A.draft.projects.map((p, i) => `<details class="acard" data-i="${i}" ${A.open === i ? 'open' : ''}>
+          <summary><span>${esc(p.title || 'Без названия')}</span><span class="acard__meta">${esc(TYPES[p.type] || '')} · ${esc(p.year)}</span></summary>
+          <div class="acard__body">
+            ${fld('Название', `projects.${i}.title`)}
+            <div class="row">
+              <div class="field"><label>Тип</label><select data-bind="projects.${i}.type">${Object.entries(TYPES).map(([k, v]) => `<option value="${k}" ${p.type === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+              ${fld('Год', `projects.${i}.year`, { num: true })}
+            </div>
+            <div class="row">${fld('Локация', `projects.${i}.location`)}${fld('Площадь, м²', `projects.${i}.area`, { num: true })}</div>
+            ${fld('Короткое описание (для карточки)', `projects.${i}.short`, { area: true, rows: 2 })}
+            ${fld('Описание проекта', `projects.${i}.desc`, { area: true, rows: 5 })}
+            ${fld('Что сделано (каждый пункт с новой строки)', `projects.${i}.tasks`, { area: true, rows: 4, type: 'lines' })}
+            ${fld('Теги для поиска (через запятую)', `projects.${i}.tags`, { type: 'csv' })}
+            <div class="photos">${photo('Главное фото', `projects.${i}.img`)}${photo('Фото 2', `projects.${i}.gallery.0`)}${photo('Фото 3', `projects.${i}.gallery.1`)}</div>
+            <div class="acard__ctl">
+              <button type="button" class="btn btn--sm" data-act="up" data-i="${i}" ${i === 0 ? 'disabled' : ''}>↑ Выше</button>
+              <button type="button" class="btn btn--sm" data-act="down" data-i="${i}" ${i === A.draft.projects.length - 1 ? 'disabled' : ''}>↓ Ниже</button>
+              <button type="button" class="btn btn--sm btn--danger" data-act="del-project" data-i="${i}">Удалить проект</button>
+            </div>
+          </div></details>`).join('')}
+        <div style="margin-top:1.2rem"><button type="button" class="btn btn--sm" data-act="add-project">+ Добавить проект</button></div>`;
+
+      const loginView = () => `<div class="adm__login">
+        ${A.msg ? `<div class="adm__msg adm__msg--${A.msg.type}" role="status">${esc(A.msg.text)}</div>` : ''}
+        <h2 class="h-md">Вход</h2>
+        <p class="muted">Для входа нужен ключ доступа (токен) GitHub. Он хранится только в вашем браузере.</p>
+        <form id="admLogin" class="stack" novalidate>
+          <div class="field"><label for="admToken">Токен GitHub</label><input id="admToken" type="password" autocomplete="off" value="${esc(A.token)}" placeholder="github_pat_..."></div>
+          <label class="consent"><input type="checkbox" id="admRemember" ${A.remember ? 'checked' : ''}><span>Запомнить на этом устройстве</span></label>
+          <details class="adm__help"><summary>Дополнительно: репозиторий и ветка</summary>
+            <div class="stack" style="margin-top:1rem">
+              <div class="field"><label>Репозиторий</label><input id="admRepo" type="text" value="${esc(A.repo)}"></div>
+              <div class="field"><label>Ветка</label><input id="admBranch" type="text" value="${esc(A.branch)}"></div>
+            </div></details>
+          <div><button class="btn btn--solid" type="submit" ${A.busy ? 'disabled' : ''}>${A.busy ? 'Проверяю…' : 'Войти'}</button></div>
+        </form>
+        <details class="adm__help"><summary>Где взять токен?</summary>
+          <ol>
+            <li>Войдите на GitHub под аккаунтом владельца сайта и откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">создание токена</a>.</li>
+            <li>Название: «Админка сайта». Срок: например, 1 год.</li>
+            <li>«Repository access» → «Only select repositories» → выберите <b>ray-interior</b>.</li>
+            <li>«Permissions» → «Repository permissions» → <b>Contents: Read and write</b>.</li>
+            <li>Нажмите «Generate token», скопируйте токен и вставьте выше.</li>
+          </ol></details>
+      </div>`;
+
+      const mainView = () => {
+        const tabs = [['site', 'Контакты'], ['stats', 'Цифры'], ['team', 'Команда'], ['projects', 'Проекты']];
+        return `<div class="adm">
+          <div class="adm__tabs" role="tablist">
+            ${tabs.map(([k, n]) => `<button type="button" class="chip" role="tab" data-act="tab" data-tab="${k}" aria-pressed="${A.tab === k}">${n}</button>`).join('')}
+            <span class="spacer"></span>
+            <a class="link-arrow" href="#/">Открыть сайт <span aria-hidden="true">→</span></a>
+            <button type="button" class="btn btn--sm" data-act="logout">Выйти</button>
+          </div>
+          ${A.msg ? `<div class="adm__msg adm__msg--${A.msg.type}" role="status">${esc(A.msg.text)}</div>` : ''}
+          ${A.tab === 'site' ? tabSite() : A.tab === 'stats' ? tabStats() : A.tab === 'team' ? tabTeam() : tabProjects()}
+          <div class="adm__pub">
+            <span class="adm__state ${A.dirty ? 'is-dirty' : ''}">${A.dirty ? 'Есть неопубликованные изменения' : 'Все изменения опубликованы'}</span>
+            <button type="button" class="btn btn--solid" data-act="publish" ${A.busy || !A.dirty ? 'disabled' : ''}>${A.busy ? 'Публикую…' : 'Опубликовать на сайт'}</button>
+          </div>
+        </div>`;
+      };
+
+      const paint = () => {
+        const open = root.querySelector('details.acard[open]');
+        if (open) A.open = +open.dataset.i;
+        root.innerHTML = A.ok ? mainView() : loginView();
+      };
+
+      async function login() {
+        A.busy = true; A.msg = null; paint();
+        try {
+          const r = await ghFetch('GET', '');
+          if (r && r.permissions && r.permissions.push === false) throw new Error('У токена нет права записи. Нужно «Contents: Read and write».');
+          A.ok = true; initDraft();
+          try { A.remember ? localStorage.setItem('ray_admin', JSON.stringify({ token: A.token, repo: A.repo, branch: A.branch })) : localStorage.removeItem('ray_admin'); } catch (e) {}
+        } catch (e) { A.ok = false; A.msg = { type: 'err', text: e.message }; }
+        A.busy = false; paint();
+      }
+
+      function validate(d) {
+        if (!d.site.phone.trim()) return 'Укажите телефон.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.site.email.trim())) return 'Проверьте адрес почты.';
+        if (!d.site.city.trim()) return 'Укажите город.';
+        if (!d.projects.length) return 'Нужен хотя бы один проект.';
+        for (const p of d.projects) {
+          if (!p.title.trim()) return 'У одного из проектов нет названия.';
+          if (!(p.year >= 1900 && p.year <= 2100)) return `Проверьте год у проекта «${p.title}».`;
+          if (!(p.area > 0)) return `Укажите площадь у проекта «${p.title}».`;
+        }
+        return '';
+      }
+
+      async function publish() {
+        const d = A.draft;
+        const bad = validate(d);
+        if (bad) { A.msg = { type: 'err', text: bad }; paint(); return; }
+        A.busy = true; A.msg = { type: 'info', text: 'Публикую…' }; paint();
+        try {
+          const taken = new Set(d.projects.filter(p => p.slug).map(p => p.slug));
+          d.projects.forEach(p => {
+            if (p.slug) return;
+            const base = slugify(p.title); let n = base, k = 2;
+            while (taken.has(n)) n = base + '-' + k++;
+            p.slug = n; taken.add(n);
+          });
+          const refs = [...new Set(d.projects.flatMap(p => [p.img, ...p.gallery]).filter(x => x && A.pending[x]))];
+          for (let i = 0; i < refs.length; i++) {
+            A.msg = { type: 'info', text: `Загружаю фото ${i + 1} из ${refs.length}…` }; paint();
+            const sha = await getSha(refs[i]);
+            await putFile(refs[i], A.pending[refs[i]].split(',')[1], 'Админка: фото проекта', sha);
+            delete A.pending[refs[i]];
+          }
+          A.msg = { type: 'info', text: 'Сохраняю данные сайта…' }; paint();
+          const out = {
+            site: d.site,
+            projects: d.projects.map(({ slug, title, type, location, year, area, img, gallery, short, desc, tasks, tags }) => ({ slug, title, type, location, year, area, img, gallery, short, desc, tasks, tags }))
+          };
+          const sha = await getSha('data.json');
+          await putFile('data.json', toB64(JSON.stringify(out, null, 2) + '\n'), 'Админка: обновление данных сайта', sha);
+          A.dirty = false;
+          A.msg = { type: 'ok', text: 'Готово. Сайт обновится через 1–2 минуты: обновите страницу сайта.' };
+        } catch (e) { A.msg = { type: 'err', text: e.message }; }
+        A.busy = false; paint();
+      }
+
+      const mark = () => { if (!A.dirty) { A.dirty = true; const st = root.querySelector('.adm__state'); if (st) { st.textContent = 'Есть неопубликованные изменения'; st.classList.add('is-dirty'); } const b = root.querySelector('[data-act="publish"]'); if (b) b.disabled = false; } };
+
+      root.addEventListener('input', e => {
+        const t = e.target.closest('[data-bind]');
+        if (!t) return;
+        const ty = t.dataset.type;
+        const v = ty === 'num' ? Number(t.value) : ty === 'lines' ? t.value.split('\n').map(x => x.trim()).filter(Boolean) : ty === 'csv' ? t.value.split(',').map(x => x.trim()).filter(Boolean) : t.value;
+        setPath(A.draft, t.dataset.bind, v);
+        mark();
+      });
+      root.addEventListener('change', async e => {
+        const t = e.target;
+        if (t.matches('select[data-bind]')) { setPath(A.draft, t.dataset.bind, t.value); mark(); paint(); return; }
+        if (t.matches('input[type=file][data-img]') && t.files[0]) {
+          const path = t.dataset.img, idx = path.split('.')[1];
+          try {
+            const data = await fileToJpeg(t.files[0]);
+            const name = `img/${slugify(A.draft.projects[idx].title || 'foto')}-${Date.now().toString(36)}.jpg`;
+            A.pending[name] = data; setPath(A.draft, path, name); A.msg = null; mark(); paint();
+          } catch (err) { A.msg = { type: 'err', text: err.message }; paint(); }
+        }
+      });
+      root.addEventListener('submit', e => {
+        if (e.target.id !== 'admLogin') return;
+        e.preventDefault();
+        A.token = $('#admToken').value.trim(); A.remember = $('#admRemember').checked;
+        A.repo = $('#admRepo').value.trim() || A.repo; A.branch = $('#admBranch').value.trim() || A.branch;
+        if (!A.token) { A.msg = { type: 'err', text: 'Вставьте токен.' }; paint(); return; }
+        login();
+      });
+      root.addEventListener('click', e => {
+        const b = e.target.closest('[data-act]');
+        if (!b) return;
+        const act = b.dataset.act, i = +b.dataset.i, D = A.draft;
+        if (act === 'tab') { A.tab = b.dataset.tab; A.msg = null; paint(); return; }
+        if (act === 'logout') { A.ok = false; A.token = ''; A.draft = null; A.msg = null; try { localStorage.removeItem('ray_admin'); } catch (er) {} paint(); return; }
+        if (act === 'publish') { publish(); return; }
+        if (act === 'add-stat') D.site.stats.push({ value: '', label: '' });
+        else if (act === 'del-stat') D.site.stats.splice(i, 1);
+        else if (act === 'add-member') D.site.team.push({ name: '', role: '', bio: '' });
+        else if (act === 'del-member') { if (D.site.team.length < 2 && !confirm('Удалить последнего человека из команды?')) return; D.site.team.splice(i, 1); }
+        else if (act === 'add-project') { D.projects.push(normProject({ title: 'Новый проект', location: D.site.city })); A.open = D.projects.length - 1; }
+        else if (act === 'del-project') { if (!confirm(`Удалить проект «${D.projects[i].title}»?`)) return; D.projects.splice(i, 1); A.open = -1; }
+        else if (act === 'up' && i > 0) { [D.projects[i - 1], D.projects[i]] = [D.projects[i], D.projects[i - 1]]; A.open = i - 1; }
+        else if (act === 'down' && i < D.projects.length - 1) { [D.projects[i + 1], D.projects[i]] = [D.projects[i], D.projects[i + 1]]; A.open = i + 1; }
+        else if (act === 'rmimg') setPath(D, b.dataset.path, '');
+        else return;
+        mark(); paint();
+      });
+
+      paint();
+      if (!A.ok && A.token && !A.tried) { A.tried = true; login(); }
+    }
+
+    /* ============================================================
        Поведение страниц
        ============================================================ */
     const behaviors = {
+      admin() { mountAdmin(); },
+
       portfolio() {
         const grid = $('#projectGrid');
         $('#filters').addEventListener('click', e => {
@@ -1006,6 +1385,7 @@
       let key = 'home', route = '/', title = TITLE, html;
 
       if (a === 'about') { key = 'about'; route = '/about'; title = 'О студии — RAY'; }
+      else if (a === 'admin') { key = 'admin'; route = '/admin'; title = 'Админ-панель — RAY'; }
       else if (a === 'contacts') { key = 'contacts'; route = '/contacts'; title = 'Контакты — RAY'; }
       else if (a === 'portfolio' && b) {
         const p = PROJECTS.find(x => x.slug === b);
@@ -1155,6 +1535,12 @@
     /* ============================================================
        Старт
        ============================================================ */
+    const applySite = () => {
+      $$('[data-tel]').forEach(el => { el.href = telHref(SITE.phone); });
+      $$('[data-mail]').forEach(el => { el.href = 'mailto:' + SITE.email; });
+      $$('[data-text]').forEach(el => { el.textContent = SITE[el.dataset.text]; });
+    };
+    applySite();
     $('#year').textContent = new Date().getFullYear();
     window.addEventListener('hashchange', render);
     render();
