@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/favicon.png">
   <meta name="description" content="RAY — студия дизайна интерьера. Авторские интерьеры квартир, домов, отелей и ресторанов.">
   <title>RAY — Студия дизайна интерьера</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,7 +114,11 @@
     }
     .header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 
-    .brand { display: inline-flex; flex-direction: column; line-height: 1; transition: opacity .4s var(--ease); }
+    .brand { display: inline-flex; align-items: center; gap: .9rem; line-height: 1; transition: opacity .4s var(--ease); }
+    .brand__logo { height: 40px; width: auto; flex: none; }
+    .brand__text { display: flex; flex-direction: column; }
+    .footer .brand__logo { height: 52px; }
+    @media (max-width: 560px) { .brand__text .brand__sub { display: none; } .brand__logo { height: 34px; } }
     .brand__mark { font-family: var(--serif); font-size: 1.9rem; letter-spacing: .32em; padding-left: .02em; color: var(--text); font-weight: 500; }
     .brand__sub { margin-top: .35rem; font-size: .5rem; letter-spacing: .4em; color: var(--gold); text-transform: uppercase; font-weight: 400; }
     body[data-route="/"] .header:not(.is-scrolled) .brand { opacity: 0; pointer-events: none; }
@@ -261,14 +267,9 @@
       text-align: center; position: relative; padding: calc(var(--header-h) + 2rem) 1.5rem 6rem;
     }
     .hero__frame { position: absolute; inset: calc(var(--header-h) + 1rem) 1.5rem 1.5rem; border: 1px solid var(--line-soft); pointer-events: none; }
-    .hero__eyebrow { margin-bottom: 2.2rem; }
-    .hero__logo {
-      font-family: var(--serif); font-weight: 500;
-      font-size: clamp(5.5rem, 21vw, 14rem); line-height: .9;
-      letter-spacing: .2em; padding-left: .2em;
-      background: linear-gradient(120deg, #9c7b3c 0%, #e9d49a 45%, #b58f47 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
+    .hero__eyebrow { margin-bottom: 1.6rem; }
+    .hero__logo { margin: 0; line-height: 0; }
+    .hero__logo img { display: block; width: min(74vw, 400px); height: auto; margin-inline: auto; }
     .hero__desc {
       margin-top: 1.4rem;
       font-size: clamp(.68rem, 1.5vw, .95rem); letter-spacing: .6em; padding-left: .6em;
@@ -327,10 +328,11 @@
 
     /* ============ Цифры ============ */
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .stat { padding: 2.6rem 1.5rem; text-align: center; border-left: 1px solid var(--line-soft); }
+    .stat { min-width: 0; padding: 2.6rem 1.5rem; text-align: center; border-left: 1px solid var(--line-soft); }
     .stat:first-child { border-left: 0; }
     .stat b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 5vw, 4rem); color: var(--gold-light); line-height: 1; }
-    .stat span { display: block; margin-top: .8rem; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+    .stat span { display: block; margin-top: .8rem; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); overflow-wrap: anywhere; }
+    @media (max-width: 560px) { .stat { padding: 2rem .8rem; } .stat span { letter-spacing: .12em; } }
     @media (max-width: 720px) {
       .stats { grid-template-columns: 1fr 1fr; }
       .stat:nth-child(3) { border-left: 0; }
@@ -464,8 +466,8 @@
   <header class="header" id="header">
     <div class="container header__inner">
       <a class="brand" href="#/" aria-label="RAY — Interior Design Studio, на главную">
-        <span class="brand__mark">RAY</span>
-        <span class="brand__sub">Interior Design Studio</span>
+        <img class="brand__logo" src="img/logo-mark.png" alt="" width="52" height="39">
+        <span class="brand__text"><span class="brand__mark">RAY</span><span class="brand__sub">Interior Design Studio</span></span>
       </a>
 
       <nav class="nav" id="nav" aria-label="Основное меню">
@@ -499,8 +501,8 @@
       <div class="footer__grid">
         <div>
           <a class="brand" href="#/" aria-label="RAY — на главную">
-            <span class="brand__mark">RAY</span>
-            <span class="brand__sub">Interior Design Studio</span>
+            <img class="brand__logo" src="img/logo-mark.png" alt="" width="52" height="39">
+            <span class="brand__text"><span class="brand__mark">RAY</span><span class="brand__sub">Interior Design Studio</span></span>
           </a>
           <p class="muted" style="margin-top:1.4rem;max-width:34ch;font-size:.95rem">Авторские интерьеры, в которых тишина, свет и материал работают на человека.</p>
         </div>
@@ -759,8 +761,7 @@
       <section class="hero" aria-labelledby="heroLogo">
         <div class="hero__frame" aria-hidden="true"></div>
         <span class="eyebrow hero__eyebrow reveal">${esc(SITE.city)}</span>
-        <h1 class="hero__logo reveal" id="heroLogo" style="--d:.1s" aria-label="RAY">RAY</h1>
-        <p class="hero__desc reveal" style="--d:.2s">Interior Design Studio</p>
+        <h1 class="hero__logo reveal" id="heroLogo" style="--d:.1s"><img src="img/logo.png" alt="RAY — Interior Design Studio" width="440" height="312"></h1>
         <p class="hero__tag reveal" style="--d:.3s">Интерьеры, в которых хочется остаться. Авторский дизайн квартир, домов, отелей и ресторанов.</p>
         <div class="hero__cta reveal" style="--d:.4s">
           <a class="btn btn--solid" href="#/portfolio">Смотреть проекты</a>
