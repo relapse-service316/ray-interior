@@ -708,6 +708,7 @@
 
     const initials = n => String(n).trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
     const telHref = ph => 'tel:+' + String(ph).replace(/\D/g, '').replace(/^8(?=\d{10}$)/, '7');
+    const WEB3FORMS_KEY = '5ef94278-843e-4c6d-9432-b480d63a4080';
     const safeUrl = u => (/^https?:\/\//i.test(String(u).trim()) ? String(u).trim() : '');
 
     /* ============================================================
@@ -1019,6 +1020,7 @@
                 <label class="consent"><input type="checkbox" name="consent" id="f-consent"><span>Я согласен(на) на обработку персональных данных</span></label>
                 <span class="error" aria-live="polite"></span>
               </div>
+              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
               <div><button class="btn btn--solid" type="submit">Отправить заявку</button></div>
             </form>
           </div>
@@ -1343,13 +1345,30 @@
           if (!d.consent.checked) { setErr(d.consent, 'Необходимо согласие'); ok = false; }
           if (!ok) { form.querySelector('.has-error input')?.focus(); return; }
 
-          /* TODO: отправьте данные на ваш сервер / сервис форм:
-             fetch('/api/lead', { method: 'POST', body: new FormData(form) }) */
-          form.outerHTML = `
-            <div class="success" role="status">
-              <h3>Спасибо, заявка принята</h3>
-              <p class="muted">Мы свяжемся с вами в течение рабочего дня.</p>
-            </div>`;
+          const btn = form.querySelector('button[type=submit]');
+          const label = btn.textContent;
+          btn.disabled = true; btn.textContent = 'Отправляю…';
+          const fd = new FormData(form);
+          fd.delete('consent');
+          fd.append('access_key', WEB3FORMS_KEY);
+          fd.append('subject', 'Новая заявка с сайта RAY');
+          fd.append('from_name', 'Сайт RAY');
+          fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: fd })
+            .then(r => r.json())
+            .then(res => {
+              if (!res.success) throw new Error(res.message || 'send failed');
+              form.outerHTML = `
+                <div class="success" role="status">
+                  <h3>Спасибо, заявка принята</h3>
+                  <p class="muted">Мы свяжемся с вами в течение рабочего дня.</p>
+                </div>`;
+            })
+            .catch(() => {
+              btn.disabled = false; btn.textContent = label;
+              let err = form.querySelector('.send-error');
+              if (!err) { err = document.createElement('p'); err.className = 'send-error error'; err.setAttribute('role', 'alert'); btn.parentElement.after(err); }
+              err.textContent = `Не удалось отправить заявку. Позвоните нам: ${SITE.phone}, или напишите на ${SITE.email}.`;
+            });
         });
       }
     };
